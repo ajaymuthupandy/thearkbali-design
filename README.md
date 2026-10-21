@@ -1,36 +1,19 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Ark Ubud Bali — site redesign
 
-## Getting Started
+Next.js 15 (App Router) site for The Ark, a retreat venue in Penestanan, Ubud. Seven pages (Home, The Reason, Host, Calendar, Team, Gallery, Reviews), all statically generated. Calendar and The Reason regenerate daily so past dates drop off.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Images
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Photos in `public/img` are WebP, already resized to the largest size each one is shown at (heroes 1600px, room viewer and wide tiles 1280px, everything else 1000px). `next/image` then serves each visitor a resized copy. `next.config.ts` limits the widths and caches them for 31 days, so Vercel's image optimisation stays small. Keep full-resolution originals out of this repo and add new photos in the same format and sizes.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pushing to `main` deploys to Vercel (project `thearkbali-design`). Share links, canonical URLs and the sitemap use the project's production domain automatically. Set `NEXT_PUBLIC_SITE_URL` in Vercel to override it.

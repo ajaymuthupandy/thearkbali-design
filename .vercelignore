@@ -1,0 +1,7 @@
+# Keep `vercel deploy` uploads to source + optimized images only; Vercel installs and builds itself
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+*.log
